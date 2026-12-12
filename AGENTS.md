@@ -63,6 +63,11 @@ Todo desde la raíz del repo. Requiere Node 22.12+ y Docker (guía completa en `
 
 ## Reglas para agentes
 - **Ramas:** los PR van contra `test`, no contra `main`. `test` se mergea en `main` cada tanto; ahí corre `integracion-y-e2e`. `calidad` corre en ambos, y ninguno corre si sólo cambió documentación (ver `docs/TESTING.md`).
+- **Nunca commitear ni pushear a `main` ni a `test`.** Todo cambio va en una rama nueva que sale de `test` (`git fetch origin test` y crear la rama desde `origin/test`), y termina en un PR contra `test`. El usuario revisa y aprueba el PR; no aprobarlo ni mergearlo salvo que lo pida explícitamente.
+- **Tablero de Trello "App de Garay"** (https://trello.com/b/b75uznfa/app-de-garay, workspace "Oratorio de Garay"): es donde viven las tareas y la deuda técnica de la app. Listas `To Do`, `Doing` y `Done`; prioridad con las etiquetas `ALTO`, `MEDIO` y `BAJO`.
+  - **Toda deuda técnica nueva va al tablero.** Si un cambio deja algo pendiente (lo que se sume a "Pendientes" de `docs/ARCHITECTURE.md` o a "Pendiente" de `docs/MIGRACION.md`, un atajo tomado a propósito, un TODO), se crea su tarjeta en `To Do` con la descripción de la tarea: qué pasa hoy, qué hay que hacer, qué toca (migración, endpoints, docs) y de qué doc sale. Antes de crearla, buscar si ya existe una para no duplicar. Si algo de la deuda se resuelve, actualizar el doc y la tarjeta en el mismo trabajo.
+  - **El progreso de una tarea queda en su tarjeta.** La descripción define la tarea (actualizarla si cambia el alcance); los avances van como comentarios (qué se hizo, decisiones, rama y PR) y los pasos, como checklist que se va tildando. Al empezar, moverla a `Doing`; cuando el PR se abre, comentar el link; cuando el usuario lo aprueba y se mergea, moverla a `Done`.
+  - Los PR que resuelven una tarjeta llevan su link en la descripción.
 - Antes de tocar cualquier cosa, correr `Get-Location` y `git status`. Confirmar que estás en la raíz del repo (donde está el `.git`), NO en la carpeta padre `IT/`.
 - Antes de modificar un archivo, mostrar el diff propuesto. Aplicar solo después de aprobación explícita del usuario.
 - No usar scripts de reemplazo masivo (`String.replace`, `sed`) sin revisar cada match. Preferir ediciones puntuales.
